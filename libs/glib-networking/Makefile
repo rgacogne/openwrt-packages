@@ -1,12 +1,12 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=glib-networking
-PKG_VERSION:=2.80.0
+PKG_VERSION:=2.90.1
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.xz
 PKG_SOURCE_URL:=@GNOME/$(PKG_NAME)/$(basename $(PKG_VERSION))
-PKG_HASH:=d8f4f1aab213179ae3351617b59dab5de6bcc9e785021eee178998ebd4bb3acf
+PKG_HASH:=ea95636590098355a05e3027579dba1a9a950b05e456b2488ea03d82e4b6c18a
 
 PKG_MAINTAINER:=Daniel Golle <daniel@makrotopia.org>
 PKG_LICENSE:=LGPL-2.1-or-later
@@ -15,6 +15,7 @@ PKG_CPE_ID:=cpe:/a:gnome:glib-networking
 
 include $(INCLUDE_DIR)/package.mk
 include $(INCLUDE_DIR)/meson.mk
+include $(INCLUDE_DIR)/nls.mk
 
 MESON_ARGS += \
 	-Dgnutls=enabled \
@@ -23,6 +24,7 @@ MESON_ARGS += \
 	-Dlibproxy=disabled \
 	-Dgnome_proxy=disabled \
 	-Dinstalled_tests=false \
+	-Dtests=false \
 	-Ddebug_logs=false
 
 define Package/libgio-gnutls
@@ -30,7 +32,7 @@ define Package/libgio-gnutls
   CATEGORY:=Libraries
   DEPENDS:=+glib2 +libgnutls
   TITLE:=GLib2 GIO GNUTLS module
-  URL:=http://www.gnome.org/
+  URL:=https://www.gnome.org/
 endef
 
 define Package/libgio-gnutls/description
@@ -42,7 +44,7 @@ define Package/libgio-openssl
   CATEGORY:=Libraries
   DEPENDS:=+glib2 +libopenssl
   TITLE:=GLib2 GIO OpenSSL module
-  URL:=http://www.gnome.org/
+  URL:=https://www.gnome.org/
 endef
 
 define Package/libgio-openssl/description
@@ -54,7 +56,7 @@ define Package/libgio-environmentproxy
   CATEGORY:=Libraries
   DEPENDS:=+glib2
   TITLE:=GLib2 GIO environmentproxy module
-  URL:=http://www.gnome.org/
+  URL:=https://www.gnome.org/
 endef
 
 define Package/libgio-environmentproxy/description

@@ -9,7 +9,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=nsd
 PKG_VERSION:=4.6.1
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://www.nlnetlabs.nl/downloads/nsd
@@ -18,6 +18,7 @@ PKG_HASH:=3f60a3a13ec3f68e84bfa7e19daff663c82bcf1de96e4f53f2246525e773a27a
 PKG_MAINTAINER:=Vasilis Tsiligiannis <acinonyx@openwrt.gr>
 PKG_LICENSE:=BSD-3-Clause
 PKG_LICENSE_FILES:=LICENSE
+PKG_CPE_ID:=cpe:/a:nlnetlabs:name_server_daemon
 
 PKG_INSTALL:=1
 PKG_BUILD_PARALLEL:=1
@@ -53,6 +54,7 @@ define Package/nsd-nossl
   $(Package/nsd/default)
   TITLE += (without SSL support)
   VARIANT:=nossl
+  CONFLICTS:=nsd
 endef
 
 define Package/nsd-nossl/description

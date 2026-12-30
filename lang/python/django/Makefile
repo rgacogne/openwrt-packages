@@ -8,15 +8,15 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=django
-PKG_VERSION:=5.1
+PKG_VERSION:=6.1.4
 PKG_RELEASE:=1
 
-PYPI_NAME:=Django
-PKG_HASH:=848a5980e8efb76eea70872fb0e4bc5e371619c70fffbe48e3e1b50b2c09455d
+PYPI_NAME:=django
+PKG_HASH:=15426d60693e8d1cdeb73cbbb776a2222a6953cf9e16de32e303bd9581e3cbef
 
 PKG_MAINTAINER:=Alexandru Ardelean <ardeleanalex@gmail.com>, Peter Stadler <peter.stadler@student.uibk.ac.at>
 PKG_LICENSE:=BSD-3-Clause
-PKG_LICENSE_FILES:=LICENSE LICENSE.python
+PKG_LICENSE_FILES:=AUTHORS LICENSE LICENSE.python
 PKG_CPE_ID:=cpe:/a:djangoproject:django
 
 include ../pypi.mk
@@ -27,15 +27,14 @@ define Package/python3-django
   SUBMENU:=Python
   SECTION:=lang
   CATEGORY:=Languages
-  TITLE:=The web framework for perfectionists with deadlines.
+  TITLE:=The web framework for perfectionists with deadlines
   URL:=https://www.djangoproject.com/
-  DEPENDS:= +python3 +python3-pytz +python3-sqlparse +python3-asgiref
-  CONFLICTS:=python3-django1
+  DEPENDS:= +python3 +python3-asgiref +python3-sqlparse
   PROVIDES:=django
 endef
 
 define Package/python3-django/description
-    The web framework for perfectionists with deadlines.
+  The web framework for perfectionists with deadlines.
 endef
 
 define Py3Package/python3-django/install

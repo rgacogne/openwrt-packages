@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=uradvd
-PKG_RELEASE:=2
+PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL=https://github.com/freifunk-gluon/uradvd.git
-PKG_SOURCE_DATE:=2021-09-14
-PKG_SOURCE_VERSION:=9b0da60e27c67305d251b10163e388191d566d7a
-PKG_MIRROR_HASH:=84221d0044dd1e622b26ace7cb316be613d3c863293379d551d2c5c280124ddb
+PKG_SOURCE_DATE:=2026-12-06
+PKG_SOURCE_VERSION:=362cb5b3393e947ce3609bcf4a5f8959aed0a2bc
+PKG_MIRROR_HASH:=b301ac0f969572f78beb6510bcce93fbf768a6f7966713d69f7c4505a546bfda
 
 PKG_MAINTAINER:=Moritz Warning <moritzwarning@web.de>
 PKG_LICENSE:=BSD-2-Clause
@@ -25,9 +25,11 @@ define Package/uradvd/description
 	 Advertise an IPv6 prefix/route via SLAAC.
 endef
 
+MAKE_FLAGS += VERSION=$(PKG_SOURCE_DATE)
+
 define Package/uradvd/install
 	$(INSTALL_DIR) $(1)/etc/config/
-	$(INSTALL_DATA) ./files/uradvd.config $(1)/etc/config/uradvd
+	$(INSTALL_CONF) ./files/uradvd.config $(1)/etc/config/uradvd
 	$(INSTALL_DIR) $(1)/etc/init.d/
 	$(INSTALL_BIN) ./files/uradvd.init $(1)/etc/init.d/uradvd
 	$(INSTALL_DIR) $(1)/usr/sbin

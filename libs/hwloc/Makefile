@@ -6,12 +6,12 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=hwloc
-PKG_VERSION:=2.10.0
+PKG_VERSION:=2.16.0
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.bz2
-PKG_SOURCE_URL:=https://download.open-mpi.org/release/$(PKG_NAME)/v2.10
-PKG_HASH:=0305dd60c9de2fbe6519fe2a4e8fdc6d3db8de574a0ca7812b92e80c05ae1392
+PKG_SOURCE_URL:=https://download.open-mpi.org/release/$(PKG_NAME)/v2.16
+PKG_HASH:=ad05eb466b915a4f0e0228173d7e09974ac38760c38d5b6f060254c050fca12d
 
 PKG_MAINTAINER:=W. Michael Petullo <mike@flyn.org>
 PKG_LICENSE:=BSD-3-Clause
@@ -67,6 +67,7 @@ endef
 
 CONFIGURE_ARGS += \
 	--disable-libxml2 \
+	--disable-opencl \
 	--disable-libudev
 
 define Build/InstallDev

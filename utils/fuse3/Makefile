@@ -9,15 +9,15 @@ include $(TOPDIR)/rules.mk
 include $(INCLUDE_DIR)/kernel.mk
 
 PKG_NAME:=fuse3
-PKG_VERSION:=3.16.2
-PKG_RELEASE:=1
+PKG_VERSION:=3.18.3
+PKG_RELEASE:=2
 
 PKG_SOURCE:=fuse-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://github.com/libfuse/libfuse/releases/download/fuse-$(PKG_VERSION)
-PKG_HASH:=f797055d9296b275e981f5f62d4e32e089614fc253d1ef2985851025b8a0ce87
+PKG_HASH:=bcd19582c5e30f7fe45dd86a5540e998590aa01903afc7ebcbeea6c8ac5421ee
 PKG_BUILD_DIR:=$(BUILD_DIR)/fuse-$(PKG_VERSION)
 
-PKG_MAINTAINER:=
+PKG_MAINTAINER:=Alexandru Ardelean <ardeleanalex@gmail.com>
 PKG_CPE_ID:=cpe:/a:fuse_project:fuse
 
 PKG_CONFIG_DEPENDS:=CONFIG_PACKAGE_fuse3-utils
@@ -61,7 +61,7 @@ $(call Package/fuse3/Default)
   TITLE+= (utilities)
   SUBMENU:=Filesystem
   LICENSE:=GPL-2.0-only
-  LICENSE_FILES:=COPYING
+  LICENSE_FILES:=GPL2.txt
 endef
 
 define Package/fuse3-utils/description
@@ -95,8 +95,8 @@ endef
 define Package/fuse3-utils/install
 	$(INSTALL_DIR) $(1)/usr/bin
 	$(CP) $(PKG_INSTALL_DIR)/usr/bin/fusermount3 $(1)/usr/bin/
-	$(INSTALL_DIR) $(1)/usr/sbin
-	$(CP) $(PKG_INSTALL_DIR)/usr/sbin/mount.fuse3 $(1)/usr/sbin/
+	$(INSTALL_DIR) $(1)/sbin
+	$(CP) $(PKG_INSTALL_DIR)/usr/sbin/mount.fuse3 $(1)/sbin/
 endef
 
 $(eval $(call BuildPackage,libfuse3))

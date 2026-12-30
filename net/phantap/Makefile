@@ -2,7 +2,7 @@
 # Copyright (C) 2019 Etienne Champetier <champetier.etienne@gmail.com>
 #
 # This is free software, licensed under the GNU General Public License v3.
-# See <http://www.gnu.org/licenses/> for more information.
+# See <https://www.gnu.org/licenses/> for more information.
 
 include $(TOPDIR)/rules.mk
 
@@ -11,9 +11,9 @@ PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://github.com/nccgroup/phantap
-PKG_MIRROR_HASH:=ab869c7617ff23af9dfd142b9788a307e1f3b13d43aae2c602ea89da5f9ce97c
-PKG_SOURCE_DATE:=2022.10.30
-PKG_SOURCE_VERSION:=815c312c1843ef02d758b10f3d24ccaad96e1782
+PKG_MIRROR_HASH:=5ae75cb1724a1e8b7ad873bf9b4c29da2cf0610671163f9955a4ddf6bb994f0f
+PKG_SOURCE_DATE:=2026-12-16
+PKG_SOURCE_VERSION:=bf127fbdbbbe90c27fd1721000379e08cd6634c3
 
 PKG_MAINTAINER:=Diana Dragusin <diana.dragusin@nccgroup.com>, \
     Etienne Champetier <champetier.etienne@gmail.com>

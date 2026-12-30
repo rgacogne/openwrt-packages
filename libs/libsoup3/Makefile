@@ -6,12 +6,12 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libsoup3
-PKG_VERSION:=3.4.4
+PKG_VERSION:=3.8.2
 PKG_RELEASE:=1
 
 PKG_SOURCE:=libsoup-$(PKG_VERSION).tar.xz
 PKG_SOURCE_URL:=@GNOME/libsoup/$(basename $(PKG_VERSION))
-PKG_HASH:=291c67725f36ed90ea43efff25064b69c5a2d1981488477c05c481a3b4b0c5aa
+PKG_HASH:=9e15633566bf262f052a7cd5b873538df83477b966ac5c7ca9705b2d0bad9570
 PKG_BUILD_DIR:=$(BUILD_DIR)/libsoup-$(PKG_VERSION)
 
 PKG_MAINTAINER:=W. Michael Petullo <mike@flyn.org>
@@ -30,13 +30,24 @@ define Package/libsoup3
   CATEGORY:=Libraries
   TITLE:=libsoup3
   URL:=https://wiki.gnome.org/Projects/libsoup
-  DEPENDS:=+glib2 +libxml2 +libgnutls +libsqlite3 +libpsl +libnghttp2
+  DEPENDS:=+glib2 +libsqlite3 +libpsl +libnghttp2 +LIBSOUP3_ZSTD:libzstd
+endef
+
+define Package/libsoup3/config
+  config LIBSOUP3_ZSTD
+	bool "zstd Content-Encoding support"
+	depends on PACKAGE_libsoup3
+	default n
+	help
+	  Enable transparent decoding of zstd-compressed HTTP responses.
+	  This pulls in libzstd. Leave disabled to keep the footprint small.
 endef
 
 MESON_ARGS += \
 	-Dgssapi=disabled \
 	-Dntlm=disabled \
 	-Dbrotli=disabled \
+	-Dzstd=$(if $(CONFIG_LIBSOUP3_ZSTD),enabled,disabled) \
 	-Dtls_check=false \
 	-Dintrospection=disabled \
 	-Dvapi=disabled \
@@ -44,7 +55,7 @@ MESON_ARGS += \
 	-Dinstalled_tests=false \
 	-Dsysprof=disabled
 
-define package/libsoup3/decription
+define package/libsoup3/description
 Libsoup is an HTTP library implementation in C
 endef
 

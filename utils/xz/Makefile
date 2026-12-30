@@ -9,21 +9,23 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=xz
-PKG_VERSION:=5.6.2
-PKG_RELEASE:=2
+PKG_VERSION:=5.8.5
+PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.bz2
-PKG_SOURCE_URL:=@SF/lzmautils
-PKG_HASH:=e12aa03cbd200597bd4ce11d97be2d09a6e6d39a9311ce72c91ac7deacde3171
+PKG_SOURCE_URL:=https://github.com/tukaani-project/xz/releases/download/v$(PKG_VERSION) \
+		@SF/lzmautils
+PKG_HASH:=68510a9bfaf7ab6b76d2020dcbe1500d8d242b2f5fcb1402e18d31e3b8b58273
 
-PKG_MAINTAINER:=
-PKG_LICENSE:=Public-Domain LGPL-2.1-or-later 0BSD
+PKG_MAINTAINER:=Alexandru Ardelean <ardeleanalex@gmail.com>
+PKG_LICENSE:=LGPL-2.1-or-later 0BSD
 PKG_LICENSE_FILES:=COPYING
 PKG_CPE_ID:=cpe:/a:tukaani:xz
 
 PKG_BUILD_PARALLEL:=1
 PKG_INSTALL:=1
 PKG_BUILD_FLAGS:=lto
+PKG_CONFIG_DEPENDS:=CONFIG_SMALL_FLASH
 
 include $(INCLUDE_DIR)/package.mk
 
@@ -75,7 +77,7 @@ endef
 TARGET_LDFLAGS += -Wl,--gc-sections
 
 CONFIGURE_ARGS += \
-	--enable-small \
+	$(if $(CONFIG_SMALL_FLASH),--enable-small) \
 	--enable-assume-ram=4 \
 	--disable-assembler \
 	--disable-debug \
@@ -101,6 +103,9 @@ define Build/InstallDev
 	$(CP) \
 		$(PKG_INSTALL_DIR)/usr/lib/pkgconfig/liblzma.pc \
 		$(1)/usr/lib/pkgconfig/
+	$(SED) \
+		's,^libdir=.*,libdir=$$$${exec_prefix}/lib,;s,^includedir=.*,includedir=$$$${prefix}/include,' \
+		$(1)/usr/lib/pkgconfig/liblzma.pc
 endef
 
 define Package/xz-utils/install

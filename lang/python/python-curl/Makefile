@@ -5,15 +5,20 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=pycurl
-PKG_VERSION:=7.45.2
-PKG_RELEASE:=3
+PKG_VERSION:=7.49.1
+PKG_RELEASE:=1
 
 PYPI_NAME:=$(PKG_NAME)
-PKG_HASH:=5730590be0271364a5bddd9e245c9cc0fb710c4cbacbdd95264a3122d23224ca
+PKG_HASH:=585a18be40347ac9129efa41dec37e7250fb3f204d88be91cee77284e327a899
 
 PKG_MAINTAINER:=Waldemar Konik <informatyk74@interia.pl>
 PKG_LICENSE:=LGPL-2.1
 PKG_LICENSE_FILES:=COPYING-LGPL
+
+PKG_BUILD_DEPENDS:= \
+	python3/host \
+	python-setuptools/host \
+	python-wheel/host
 
 include ../pypi.mk
 include $(INCLUDE_DIR)/package.mk
@@ -24,7 +29,7 @@ define Package/python3-curl
   SECTION:=lang
   SUBMENU:=Python
   TITLE:=Python module interface to the cURL library
-  URL:=http://pycurl.io/
+  URL:=https://github.com/pycurl/pycurl
   DEPENDS:=+libcurl +python3
 endef
 

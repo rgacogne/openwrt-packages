@@ -8,11 +8,11 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=python-lxml
-PKG_VERSION:=5.2.2
-PKG_RELEASE:=1
+PKG_VERSION:=6.1.1
+PKG_RELEASE:=2
 
 PYPI_NAME:=lxml
-PKG_HASH:=bb2dc4898180bea79863d5487e5f9c7c34297414bad54bcd0f0852aee9cfdb87
+PKG_HASH:=ba96ae44888e0185281e937633a743ea90d5a196c6000f82565ebb0580012d40
 
 PKG_LICENSE:=BSD-3-Clause
 PKG_LICENSE_FILES:=LICENSES.txt
@@ -31,7 +31,7 @@ define Package/python3-lxml
   SUBMENU:=Python
   TITLE:=Pythonic XML processing library
   URL:=https://lxml.de
-  DEPENDS:=+libxml2 +libxslt +libexslt +python3-light
+  DEPENDS:=+libxml2 +libxslt +libexslt +python3-light +python3-urllib +python3-xml
 endef
 
 define Package/python3-lxml/description

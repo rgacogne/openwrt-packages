@@ -6,22 +6,24 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=fail2ban
-PKG_VERSION:=0.11.2
-PKG_RELEASE:=9
+PKG_VERSION:=1.1.1
+PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://codeload.github.com/fail2ban/fail2ban/tar.gz/$(PKG_VERSION)?
-PKG_HASH:=383108e5f8644cefb288537950923b7520f642e7e114efb843f6e7ea9268b1e0
+PKG_HASH:=4be0ea0488e32de260058462a44a040f0542cd26a9fb6fa6d2514f9dd8ec1609
 
-PKG_MAINTAINER:=Gerald Kerma <gandalf@gk2.net>
+PKG_MAINTAINER:=Alexandru Ardelean <ardeleanalex@gmail.com>
 PKG_LICENSE:=GPL-2.0-or-later
 PKG_LICENSE_FILES:=COPYING
 PKG_CPE_ID:=cpe:/a:fail2ban:fail2ban
 
+PKG_BUILD_DEPENDS:= \
+	python3/host \
+	python-setuptools/host
+
 include $(INCLUDE_DIR)/package.mk
 include ../../lang/python/python3-package.mk
-
-HOST_BUILD_DEPENDS:=2to3/host
 
 define Package/fail2ban
   SECTION:=net
@@ -29,15 +31,12 @@ define Package/fail2ban
   TITLE:=ban hosts that cause multiple authentication errors
   URL:=https://www.fail2ban.org/
   DEPENDS:= \
-  +iptables \
+  +nftables \
   +python3-light \
   +python3-ctypes \
-  +python3-distutils \
-  +python3-email \
   +python3-logging \
   +python3-sqlite3 \
-  +python3-urllib \
-  +python3-pkg-resources
+  +python3-urllib
 endef
 
 define Package/fail2ban/description
@@ -50,7 +49,6 @@ define Package/fail2ban/conffiles
 endef
 
 define Build/Compile
-	cd $(PKG_BUILD_DIR) && ./fail2ban-2to3
 	$(call Py3Build/Compile)
 endef
 
